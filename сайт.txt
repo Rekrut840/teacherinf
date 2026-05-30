@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сайт Учителя | Азангулова Майя Пулатовна</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f7f9fc;
+        }
+        header {
+            background: #4a90e2;
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            margin: 0 0 0.3rem;
+            font-size: 2.5rem;
+        }
+        header p {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+        nav {
+            background: #333;
+            display: flex;
+            justify-content: center;
+            padding: 0.75rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            flex-wrap: wrap;
+        }
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            margin: 0 10px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            white-space: nowrap;
+        }
+        nav button:hover,
+        nav button:focus {
+            background-color: #4a90e2;
+            outline: none;
+        }
+        nav button.active {
+            background-color: #357ABD;
+        }
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 2rem auto 3rem;
+        }
+        .section {
+            background: white;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        h2 {
+            color: #4a90e2;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            font-size: 1.9rem;
+        }
+        p {
+            font-size: 1.1rem;
+            color: #444;
+            margin-bottom: 1rem;
+        }
+        .material-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .material-item:last-child {
+            border-bottom: none;
+        }
+        .material-item h3 {
+            margin: 0 0 6px;
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+        .material-item h3 a {
+            color: #2c3e50;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .material-item h3 a:hover,
+        .material-item h3 a:focus {
+            color: #4a90e2;
+            outline: none;
+        }
+        .material-item p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #777;
+        }
+        .btn-download {
+            display: inline-block;
+            margin-top: 8px;
+
+
+padding: 8px 14px;
+            background-color: #4a90e2;
+            color: white;
+            font-weight: 600;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .btn-download:hover,
+        .btn-download:focus {
+            background-color: #357ABD;
+            outline: none;
+        }
+        #contacts p {
+            margin: 8px 0;
+            font-size: 1.1rem;
+        }
+        /* Стили для фото в рубрике класса */
+        .class-photos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .class-photos img {
+            width: calc(33% - 10px);
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            object-fit: cover;
+            max-height: 180px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .class-photos img:hover {
+            transform: scale(1.05);
+        }
+        /* Новости */
+        .news-item {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        .news-item h3 {
+            margin: 0 0 6px;
+            color: #2c3e50;
+        }
+        .news-item p {
+            margin: 0;
+            color: #555;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #333;
+            color: white;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav button {
+                margin: 8px 0;
+            }
+            .container {
+                width: 95%;
+                padding: 0 10px;
+            }
+            .class-photos img {
+                width: 100%;
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Азангулова Майя Пулатовна</h1>
+        <p>Учитель физики и математики</p>
+    </header>
+    <nav role="tablist" aria-label="Основные разделы сайта">
+        <button id="tab-about" role="tab" aria-controls="about" aria-selected="true" tabindex="0" class="active">Обо мне</button>
+        <button id="tab-materials" role="tab" aria-controls="materials" aria-selected="false" tabindex="-1">Материалы</button>
+        <button id="tab-contacts" role="tab" aria-controls="contacts" aria-selected="false" tabindex="-1">Контакты</button>
+        <button id="tab-class" role="tab" aria-controls="class" aria-selected="false" tabindex="-1">Рубрика класса</button>
+    </nav>
+    <main class="container">
+        <section id="about" class="section active" role="tabpanel" aria-labelledby="tab-about" tabindex="0">
+            <h2>Обо мне</h2>
+<p>Здравствуйте! Меня зовут Азангулова Майя Пулатовна, я преподаватель физики и математики с более чем 39-летним стажем работы. За это время я накопила огромный опыт и знания, которые с радостью передаю своим ученикам.</p>
+            <p>Моя основная задача — сделать обучение интересным, понятным и доступным для каждого школьника. Я уверена, что успешное изучение точных наук возможно, если подойти к процессу творчески и с любовью.</p>
+            <p>В своей работе я использую современные методы обучения, интерактивные технологии и разнообразные учебные материалы, которые помогают лучше усвоить сложные темы. Я стремлюсь создавать дружелюбную атмосферу на уроках, где каждый может задать вопрос и получить поддержку.</p>
+            <p>Также я активно участвую в педагогических конференциях и постоянно повышаю свою квалификацию, чтобы быть в курсе последних тенденций в образовании и применять их на практике.</p>
+            <p>Если вы хотите углубить свои знания в физике или математике, подготовиться к экзаменам или просто полюбить эти дисциплины — буду рада помочь вам в этом!</p>
+        </section>
+        <section id="materials" class="section" role="tabpanel" aria-labelledby="tab-materials" tabindex="0">
+            <h2>Учебные материалы</h2>
+            <div class="material-item">
+                <h3><a href="files/programma_fizika_9.pdf" download="Рабочая_программа_физика_9_класс.pdf" aria-label="Скачать рабочую программу по физике 9 класс">Рабочая программа по физике 9 класс</a></h3>
+                <a href="files/programma_fizika_9.pdf" class="btn-download" download="Рабочая_программа_физика_9_класс.pdf" aria-label="Скачать PDF файл рабочей программы по физике 9 класс">Скачать PDF (1.2 Мб)</a>
+            </div>
+            <div class="material-item">
+                <h3><a href="files/presentation_pifagor.pptx" download="Презентация_Теорема_Пифагора.pptx" aria-label='Скачать презентацию "Теорема Пифагора"'>Презентация "Физика - это интересно"</a></h3>
+                <a href="files/presentation_pifagor.pptx" class="btn-download" download="Презентация_Теорема_Пифагора.pptx" aria-label='Скачать PPTX файл презентации "Теорема Пифагора"'>Скачать PPTX (5 Мб)</a>
+            </div>
+        </section>
+        <section id="contacts" class="section" role="tabpanel" aria-labelledby="tab-contacts" tabindex="0">
+            <h2>Контакты</h2>
+            <p><strong>Email:</strong> <a href="mailto:azangulova.majya@yandex.ru">azangulova.majya@yandex.ru</a></p>
+            <p><strong>Школа:</strong> МАОУ "СОШ №16"</p>
+            <p><strong>Адрес школы:</strong> г. Альметьевск, ул. Г. Тукая, д. 11А</p>
+            <p><strong>Телефон для связи:</strong> +7 (917) 249-91-01</p>
+            <p>Буду рада ответить на ваши вопросы и помочь в обучении!</p>
+        </section>
+        <section id="class" class="section" role="tabpanel" aria-labelledby="tab-class" tabindex="0">
+            <h2>Рубрика класса 8А</h2>
+            <p>Добро пожаловать в рубрику класса 8А! Здесь вы найдете новости, фотографии и полезную информацию о жизни нашего класса.</p>
+
+            <h3>Фото из жизни класса</h3>
+            <div class="class-photos">
+<img src="https://via.placeholder.com/280x180?text=Фото+1" alt="Фото с мероприятия класса 8А 1" />
+                <img src="https://via.placeholder.com/280x180?text=Фото+2" alt="Фото с мероприятия класса 8А 2" />
+                <img src="https://via.placeholder.com/280x180?text=Фото+3" alt="Фото с мероприятия класса 8А 3" />
+            </div>
+
+            <h3>Новости</h3>
+            <div class="news-item">
+                <h3>01.09.2025 — День знаний</h3>
+                <p>Наш класс 8А торжественно начал новый учебный год. Были проведены интересные уроки и организованы веселые игры на свежем воздухе.</p>
+            </div>
+            <div class="news-item">
+                <h3>6.05.2026 — Караул</h3>
+                <p>Ученики 8А приняли участие в Карауле, где получили новый опыт.</p>
+            </div>
+
+            <h3>Полезная информация</h3>
+            <p>Следите за расписанием уроков и предстоящих мероприятий класса на этой странице. Также здесь будут публиковаться важные объявления и рекомендации для учеников и родителей.</p>
+        </section>
+    </main>
+    <footer class="footer" role="contentinfo">
+        <p>&copy; 2026 Азангулова Майя Пулатовна</p>
+    </footer>
+
+    <script>
+        const tabs = document.querySelectorAll('nav button');
+        const sections = document.querySelectorAll('.section');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Убрать активность со всех кнопок и секций
+                tabs.forEach(t => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                    t.setAttribute('tabindex', '-1');
+                });
+                sections.forEach(s => s.classList.remove('active'));
+
+                // Сделать активной выбранную кнопку и секцию
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+                tab.setAttribute('tabindex', '0');
+
+                const target = tab.getAttribute('aria-controls');
+                const activeSection = document.getElementById(target);
+                if(activeSection) {
+                    activeSection.classList.add('active');
+                    activeSection.focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
